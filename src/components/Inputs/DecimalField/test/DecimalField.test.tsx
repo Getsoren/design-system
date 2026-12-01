@@ -45,6 +45,21 @@ describe("Test <DecimalField/>", () => {
     expect(onChange).toHaveBeenLastCalledWith(null);
   });
 
+  it("says which figures it takes while it holds one it refuses", () => {
+    const { input, queryByText } = renderField({
+      isAccepted: (hours) => hours !== null && hours <= 24,
+      refusedHelperText: "24 h at most",
+    });
+
+    expect(queryByText("24 h at most")).not.toBeInTheDocument();
+
+    fireEvent.change(input, { target: { value: "25" } });
+    expect(queryByText("24 h at most")).toBeInTheDocument();
+
+    fireEvent.change(input, { target: { value: "8" } });
+    expect(queryByText("24 h at most")).not.toBeInTheDocument();
+  });
+
   it("keeps a figure it refuses in the field, in error, without answering it", () => {
     const { input, onChange } = renderField({ isAccepted: (hours) => hours !== null && hours <= 24 });
 

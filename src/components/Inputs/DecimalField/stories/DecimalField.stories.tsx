@@ -23,7 +23,13 @@ Rate.args = { label: "Hourly rate", unit: "€/h", value: 41.63 };
  * Only a day's hours are answered: 25 stays in the field, in error, until it is corrected.
  */
 export const Accepted = Template.bind({});
-Accepted.args = { isAccepted: (hours) => hours !== null && hours > 0 && hours <= 24, label: "Hours a day", unit: "h", value: 8 };
+Accepted.args = {
+  isAccepted: (hours) => hours !== null && hours > 0 && hours <= 24,
+  label: "Hours a day",
+  refusedHelperText: "More than 0 h, 24 h at most",
+  unit: "h",
+  value: 8,
+};
 
 export default {
   component: DecimalField,

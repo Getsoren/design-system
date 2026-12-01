@@ -21,6 +21,10 @@ export type DecimalFieldProps = Omit<TextFieldProps, "value" | "onChange" | "typ
    * until it is corrected or the field is left. Every figure is taken by default, the empty field included.
    */
   isAccepted?: (value: number | null) => boolean;
+  /**
+   * Says, under the field, which figures it takes, while it holds one it refuses.
+   */
+  refusedHelperText?: ReactNode;
   maxFractionDigits?: number;
 };
 
@@ -35,8 +39,10 @@ const DecimalField = ({
   onChange,
   unit,
   isAccepted,
+  refusedHelperText,
   maxFractionDigits = 2,
   error,
+  helperText,
   onBlur,
   slotProps,
   ...props
@@ -50,12 +56,14 @@ const DecimalField = ({
     return figure === undefined ? null : roundTo(figure, maxFractionDigits);
   };
   const isTaken = (figure: number | null) => isAccepted?.(figure) ?? true;
+  const isRefused = draft !== null && !isTaken(figureOf(draft));
 
   return (
     <TextField
       type="text"
       value={draft ?? (value === null ? "" : formatDecimal(value, language, maxFractionDigits))}
-      error={error || (draft !== null && !isTaken(figureOf(draft)))}
+      error={error || isRefused}
+      helperText={isRefused && refusedHelperText ? refusedHelperText : helperText}
       onChange={(event) => {
         const text = sanitizeDecimalInput(event.target.value);
         const figure = figureOf(text);

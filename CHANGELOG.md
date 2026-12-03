@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.109.0](https://github.com/getsoren/design-system/compare/4.108.0...4.109.0) (2026-12-03)
+
+
+### Features
+
+* **option-list:** add a compact list of rows to pick one from ([fa88b1c](https://github.com/getsoren/design-system/commit/fa88b1c2efa713facd534eb2254bb71d580b4311))
+
 ## [4.108.0](https://github.com/getsoren/design-system/compare/4.107.0...4.108.0) (2026-12-01)
 
 

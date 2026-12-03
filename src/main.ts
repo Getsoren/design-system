@@ -188,6 +188,8 @@ export * from "@/components/Inputs/ExpandableSearch/ExpandableSearch";
 export { default as ExpandableSearch } from "@/components/Inputs/ExpandableSearch/ExpandableSearch";
 export * from "@/components/Inputs/File/File";
 export { default as File } from "@/components/Inputs/File/File";
+export * from "@/components/Inputs/OptionList/OptionList";
+export { default as OptionList } from "@/components/Inputs/OptionList/OptionList";
 export * from "@/components/Inputs/PillGroup/PillGroup";
 export { default as PillGroup } from "@/components/Inputs/PillGroup/PillGroup";
 export * from "@/components/Inputs/QuantityField/QuantityField";

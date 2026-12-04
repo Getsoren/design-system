@@ -31,16 +31,6 @@ const stickyBarSx = (isActive: boolean) =>
     transition: "transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease",
   }) as const;
 
-/**
- * Every container the header may scroll in, nearest first, ending with the page: below `lg` the page
- * scrolls while the layout's main keeps its `overflow`, so the nearest one is not always the one that moves.
- */
-const scrollContainersOf = (element: HTMLElement): HTMLElement[] => {
-  const parent = scrollParentOf(element);
-
-  return parent ? [parent, ...scrollContainersOf(parent)] : [document.documentElement];
-};
-
 /** Two-line tooltip: the action on the first line, its keyboard shortcut muted on the second. */
 const ShortcutTooltipTitle = ({ title, shortcut }: { title: string; shortcut: string }) => (
   <Stack>
@@ -99,8 +89,8 @@ const CollapsingHeader = ({
   }, []);
 
   /**
-   * Reserve the compact bar's height at the top of its scroll containers (`scroll-padding-top`), so that
-   * whatever is scrolled into view (an anchor, a focused field, `scrollIntoView`) stops below the bar
+   * Reserve the compact bar's height at the top of the container it sticks in (`scroll-padding-top`), so
+   * that whatever is scrolled into view (an anchor, a focused field, `scrollIntoView`) stops below the bar
    * instead of behind it. The bar is measured: its height follows the title and actions it is given.
    */
   useEffect(() => {
@@ -110,22 +100,20 @@ const CollapsingHeader = ({
       return;
     }
 
-    // Read again when the layout switches between the scrolling main and the scrolling page
-    const containers = scrollContainersOf(stickyBar).map((container) => ({ container, initial: container.style.scrollPaddingTop }));
+    // Only the container the bar sticks in, the page when none scrolls: a preview panel must not shift the
+    // page behind it. Read again when the layout switches between the scrolling main and the scrolling page.
+    const container = scrollParentOf(stickyBar) ?? document.documentElement;
+    const initialScrollPaddingTop = container.style.scrollPaddingTop;
 
     const observer = new ResizeObserver(() => {
-      containers.forEach(({ container }) => {
-        container.style.scrollPaddingTop = `calc(${stickyBar.offsetHeight}px + ${scrollGap})`;
-      });
+      container.style.scrollPaddingTop = `calc(${stickyBar.offsetHeight}px + ${scrollGap})`;
     });
 
     observer.observe(stickyBar);
 
     return () => {
       observer.disconnect();
-      containers.forEach(({ container, initial }) => {
-        container.style.scrollPaddingTop = initial;
-      });
+      container.style.scrollPaddingTop = initialScrollPaddingTop;
     };
   }, [isLargeScreen, scrollGap, variant]);
 

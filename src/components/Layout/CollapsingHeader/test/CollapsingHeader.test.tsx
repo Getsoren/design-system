@@ -98,7 +98,7 @@ describe("Test <CollapsingHeader/>", () => {
     expect(queryByText("Orders")).not.toBeInTheDocument();
   });
 
-  it("reserves the compact bar's height at the top of the container it scrolls in, and of the page", () => {
+  it("reserves the compact bar's height at the top of the container it scrolls in, leaving the page alone", () => {
     const { getByTestId } = render(
       <div data-testid="scroller" style={{ overflowY: "auto" }}>
         <CollapsingHeader variant="fullPage" compactTitle="Compact title" fullTitle="Full title" />
@@ -106,6 +106,12 @@ describe("Test <CollapsingHeader/>", () => {
     );
 
     expect(getByTestId("scroller").style.scrollPaddingTop).toBe(`calc(${BAR_HEIGHT}px + 16px)`);
+    expect(document.documentElement.style.scrollPaddingTop).toBe("");
+  });
+
+  it("reserves it on the page when no container scrolls", () => {
+    render(<CollapsingHeader variant="fullPage" compactTitle="Compact title" fullTitle="Full title" />);
+
     expect(document.documentElement.style.scrollPaddingTop).toBe(`calc(${BAR_HEIGHT}px + 16px)`);
   });
 
@@ -139,6 +145,5 @@ describe("Test <CollapsingHeader/>", () => {
     rerender(<div data-testid="scroller" style={{ overflowY: "auto", scrollPaddingTop: "8px" }} />);
 
     expect(getByTestId("scroller").style.scrollPaddingTop).toBe("8px");
-    expect(document.documentElement.style.scrollPaddingTop).toBe("");
   });
 });

@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.110.0](https://github.com/getsoren/design-system/compare/4.109.0...4.110.0) (2026-12-04)
+
+
+### Features
+
+* **collapsing-header:** keep what is scrolled into view below the compact bar ([6d80295](https://github.com/getsoren/design-system/commit/6d8029543978b51831f447c61fb60988fd6fff42))
+
+
+### Bug Fixes
+
+* **collapsing-header:** reserve the compact bar on its own scroll container only ([213c2bc](https://github.com/getsoren/design-system/commit/213c2bcc1098eb09be066d4370161bc8926fc4a1))
+
 ## [4.109.0](https://github.com/getsoren/design-system/compare/4.108.0...4.109.0) (2026-12-03)
 
 

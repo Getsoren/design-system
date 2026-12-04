@@ -9,13 +9,30 @@ class IntersectionObserverMock {
   disconnect = vi.fn();
 }
 
+/**
+ * jsdom has no ResizeObserver: like a browser, this one reports the observed element once, right away.
+ */
+class ResizeObserverMock {
+  constructor(private readonly callback: () => void) {}
+
+  observe = vi.fn(() => this.callback());
+  unobserve = vi.fn();
+  disconnect = vi.fn();
+}
+
+const BAR_HEIGHT = 72;
+
 describe("Test <CollapsingHeader/>", () => {
   beforeEach(() => {
     vi.stubGlobal("IntersectionObserver", IntersectionObserverMock);
+    vi.stubGlobal("ResizeObserver", ResizeObserverMock);
+    // jsdom lays nothing out: every element is given the height of the compact bar
+    vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(BAR_HEIGHT);
   });
 
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
   });
 
   it("renders the preview layout with the built-in English labels", () => {
@@ -79,5 +96,49 @@ describe("Test <CollapsingHeader/>", () => {
       <CollapsingHeader variant="fullPage" compactTitle="Compact title" fullTitle="Full title" backLabel="Orders" />,
     );
     expect(queryByText("Orders")).not.toBeInTheDocument();
+  });
+
+  it("reserves the compact bar's height at the top of the container it scrolls in, and of the page", () => {
+    const { getByTestId } = render(
+      <div data-testid="scroller" style={{ overflowY: "auto" }}>
+        <CollapsingHeader variant="fullPage" compactTitle="Compact title" fullTitle="Full title" />
+      </div>,
+    );
+
+    expect(getByTestId("scroller").style.scrollPaddingTop).toBe(`calc(${BAR_HEIGHT}px + 16px)`);
+    expect(document.documentElement.style.scrollPaddingTop).toBe(`calc(${BAR_HEIGHT}px + 16px)`);
+  });
+
+  it("reserves it in a preview panel too", () => {
+    const { getByTestId } = render(
+      <div data-testid="scroller" style={{ overflowY: "auto" }}>
+        <CollapsingHeader compactTitle="Compact title" fullTitle="Full title" onClose={vi.fn()} />
+      </div>,
+    );
+
+    expect(getByTestId("scroller").style.scrollPaddingTop).toBe(`calc(${BAR_HEIGHT}px + 16px)`);
+  });
+
+  it("leaves a container that does not scroll alone", () => {
+    const { getByTestId } = render(
+      <div data-testid="frame" style={{ overflowY: "hidden" }}>
+        <CollapsingHeader variant="fullPage" compactTitle="Compact title" fullTitle="Full title" />
+      </div>,
+    );
+
+    expect(getByTestId("frame").style.scrollPaddingTop).toBe("");
+  });
+
+  it("gives the containers back what they had once the header is gone", () => {
+    const { getByTestId, rerender } = render(
+      <div data-testid="scroller" style={{ overflowY: "auto", scrollPaddingTop: "8px" }}>
+        <CollapsingHeader variant="fullPage" compactTitle="Compact title" fullTitle="Full title" />
+      </div>,
+    );
+
+    rerender(<div data-testid="scroller" style={{ overflowY: "auto", scrollPaddingTop: "8px" }} />);
+
+    expect(getByTestId("scroller").style.scrollPaddingTop).toBe("8px");
+    expect(document.documentElement.style.scrollPaddingTop).toBe("");
   });
 });

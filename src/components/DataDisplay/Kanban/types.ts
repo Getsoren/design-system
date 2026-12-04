@@ -62,6 +62,11 @@ export interface KanbanDataItemProps {
   title: string;
   secondaryImage?: string;
   secondaryImageText?: string;
+  /**
+   * A visual of its own in place of the image and its secondary avatar, e.g. the pictures of an order's several
+   * articles. Sized by the consumer, at the card's image size (40px).
+   */
+  Image?: ReactNode;
   subtitle?: SubtitleDataItemProps;
   subtitles?: SubtitleDataItemProps[];
   tag: string;

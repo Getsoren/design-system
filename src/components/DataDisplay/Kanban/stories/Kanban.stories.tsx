@@ -1,3 +1,4 @@
+import { Box } from "@mui/material";
 import type { Meta } from "@storybook/react-vite";
 import InfiniteScrollTemplate from "@/components/DataDisplay/Kanban/stories/Templates/InfiniteScrollTemplate";
 import {
@@ -257,6 +258,52 @@ TitleMultiLine.args = {
       { label: "En cours", name: "inprogress" },
       { label: "Terminé", name: "done" },
     ],
+  }),
+};
+
+export const CustomImage = Template.bind({});
+CustomImage.args = {
+  data: kanbanDataGenerator(1, {
+    itemsPerColumn: [2],
+    itemTemplates: [
+      {
+        // An order of several articles: four of their pictures in the image's place
+        Image: (
+          <Box
+            sx={{
+              borderRadius: 1.5,
+              display: "grid",
+              gap: "2px",
+              gridTemplateColumns: "1fr 1fr",
+              height: 40,
+              overflow: "hidden",
+              width: 40,
+            }}
+          >
+            {["k1", "k2", "k3", "k4"].map((seed) => (
+              <Box
+                key={seed}
+                component="img"
+                src={`https://picsum.photos/seed/${seed}/40/40`}
+                alt=""
+                sx={{ height: 19, objectFit: "cover", width: 19 }}
+              />
+            ))}
+          </Box>
+        ),
+        image: undefined,
+        subtitle: { text: "Lille" },
+        tag: "N° 48210",
+        title: "Atelier micropieux",
+      },
+      {
+        image: "https://picsum.photos/seed/k5/100/100",
+        subtitle: { text: "Lille" },
+        tag: "N° 48211",
+        title: "Foreuse",
+      },
+    ],
+    statuses: [{ label: "En cours", name: "inprogress" }],
   }),
 };
 

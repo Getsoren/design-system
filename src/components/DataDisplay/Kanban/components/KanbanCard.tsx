@@ -72,6 +72,7 @@ const KanbanCard = memo(({ item, activeItemId, gutterSize, onClickItem, variant 
     secondaryImage,
     secondaryImageText,
     imageTitle,
+    Image,
     headerTitle,
     titleLineClamp,
   } = item;
@@ -93,14 +94,16 @@ const KanbanCard = memo(({ item, activeItemId, gutterSize, onClickItem, variant 
   const imageElement = (
     <Tooltip title={imageTitle} enterDelay={TOOLTIP_DELAYS.enterDelay} enterNextDelay={TOOLTIP_DELAYS.enterNextDelay}>
       <Box component="span">
-        <ArticleImage
-          src={image}
-          secondarySrc={secondaryImage}
-          secondaryAvatarProps={secondaryImageText ? { children: secondaryImageText, sx: { height: 24, width: 24 } } : undefined}
-          alt={title}
-          width={IMG_SIZE}
-          height={IMG_SIZE}
-        />
+        {Image ?? (
+          <ArticleImage
+            src={image}
+            secondarySrc={secondaryImage}
+            secondaryAvatarProps={secondaryImageText ? { children: secondaryImageText, sx: { height: 24, width: 24 } } : undefined}
+            alt={title}
+            width={IMG_SIZE}
+            height={IMG_SIZE}
+          />
+        )}
       </Box>
     </Tooltip>
   );

@@ -4,6 +4,7 @@ import ChevronLeftDoubleIcon from "@/components/DataDisplay/Icons/ChevronLeftDou
 import CloseIcon from "@/components/DataDisplay/Icons/CloseIcon";
 import { BottomLinkProps, NavigationMenuContext, NavLinkProps } from "@/components/Navigation/NavigationMenu/NavigationMenu";
 import NavLinkItem from "@/components/Navigation/NavigationMenu/NavLinkItem/NavLinkItem";
+import groupBottomLinks from "@/components/Navigation/NavigationMenu/utils/groupBottomLinks";
 import {
   NAVIGATION_DENSITY_TOKENS,
   type NavigationDensity,
@@ -68,16 +69,39 @@ const buildStyles = (tokens: NavigationDensityTokens) => ({
     flexDirection: "column",
     height: "100%",
   },
-  // A highlighted link stands on a card: white on the side bar's grey, a soft rule and the lightest shadow around it
+  // A step smaller than the pages above, as the actions of a card: the longest label keeps clear of its edge
   highlightedBottomLink: {
     "& > a, & > div": {
       "&:hover": {
+        "& .highlighted-icon": {
+          background: ({ palette }: Theme) => palette.grey[200],
+        },
         background: ({ palette }: Theme) => palette.grey[50],
       },
-      background: ({ palette }: Theme) => palette.background.paper,
-      borderColor: "divider",
-      boxShadow: 1,
+      fontSize: 14,
+      fontWeight: 500,
+      paddingX: 1,
     },
+  },
+  // The highlighted links that follow each other share one card: white on the side bar's grey, a soft rule around it
+  // and between them
+  highlightedBottomLinks: {
+    background: ({ palette }: Theme) => palette.background.paper,
+    border: 1,
+    borderColor: "divider",
+    borderRadius: ({ shape }: Theme) => `${shape.borderRadiusL}px`,
+    padding: 0.5,
+  },
+  // An action, not a page: its icon on a grey tile, as the tiles of the app's rows
+  highlightedIcon: {
+    "& svg": {
+      fontSize: 18,
+    },
+    background: ({ palette }: Theme) => palette.grey[100],
+    borderRadius: ({ shape }: Theme) => `${shape.borderRadius}px`,
+    height: 32,
+    minWidth: 32,
+    transition: "background 150ms ease-out",
   },
   iconWrapper: {
     alignItems: "center",
@@ -124,9 +148,13 @@ const BottomNavLink = ({
   <Box sx={[sx.bottomLink, !!link.highlighted && sx.highlightedBottomLink]}>
     <NavLinkItem component={NavLink} {...link}>
       <Tooltip title={isCollapsed ? link?.label : ""} placement="right">
-        <Stack alignItems="center" spacing={1} direction="row">
+        <Stack alignItems="center" spacing={link.highlighted ? 1.5 : 1} direction="row">
           {link?.icon && (isCollapsed || !link.iconOnlyWhenCollapsed) && (
-            <Box component="span" sx={sx.iconWrapper}>
+            <Box
+              component="span"
+              className={link.highlighted ? "highlighted-icon" : undefined}
+              sx={[sx.iconWrapper, !!link.highlighted && sx.highlightedIcon]}
+            >
               {link.icon}
             </Box>
           )}
@@ -244,15 +272,36 @@ const SideBar = ({ children, ...props }: SideBarProps) => {
       {/* Bottom Link */}
       {bottomLinks.length > 0 && (
         <Stack sx={styles.bottomLinkWrapper} spacing={1} whiteSpace="nowrap">
-          {bottomLinks.map((link, index) => (
-            <BottomNavLink
-              key={link.url ? `${link.url}-${index}` : index}
-              link={link}
-              NavLink={NavLink}
-              isCollapsed={isCollapsed}
-              sx={styles}
-            />
-          ))}
+          {groupBottomLinks(bottomLinks).map((group, groupIndex) =>
+            group.highlighted ? (
+              <Stack
+                key={`highlighted-${groupIndex}`}
+                sx={styles.highlightedBottomLinks}
+                divider={<Divider flexItem sx={{ marginX: 1 }} />}
+                spacing={0.5}
+              >
+                {group.links.map((link, index) => (
+                  <BottomNavLink
+                    key={link.url ? `${link.url}-${index}` : index}
+                    link={link}
+                    NavLink={NavLink}
+                    isCollapsed={isCollapsed}
+                    sx={styles}
+                  />
+                ))}
+              </Stack>
+            ) : (
+              group.links.map((link, index) => (
+                <BottomNavLink
+                  key={link.url ? `${link.url}-${groupIndex}-${index}` : `${groupIndex}-${index}`}
+                  link={link}
+                  NavLink={NavLink}
+                  isCollapsed={isCollapsed}
+                  sx={styles}
+                />
+              ))
+            ),
+          )}
         </Stack>
       )}
 

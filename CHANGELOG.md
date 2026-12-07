@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.112.1](https://github.com/getsoren/design-system/compare/4.112.0...4.112.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* **dialog:** hand no surface lightening down from a flat dialog ([2ee7481](https://github.com/getsoren/design-system/commit/2ee74819a607c19fe01dfd3228006fe7163102c5))
+
 ## [4.112.0](https://github.com/getsoren/design-system/compare/4.111.0...4.112.0) (2026-12-07)
 
 

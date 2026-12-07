@@ -144,8 +144,8 @@ export interface BottomLinkProps {
    */
   hidden?: boolean;
   /**
-   * On a card of its own, apart from the other links: an action the side bar offers rather than a page (sending a
-   * document, say)
+   * On a card, apart from the other links, its icon on a tile: an action the side bar offers rather than a page
+   * (sending a document, say). The highlighted links that follow each other share one card, a rule between them
    * @default false
    */
   highlighted?: boolean;

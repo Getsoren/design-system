@@ -1,9 +1,10 @@
 import { Box, Divider, Fade, IconButton, Stack, Theme, Tooltip, useTheme } from "@mui/material";
-import { MouseEvent, ReactNode, useContext } from "react";
+import { Fragment, MouseEvent, ReactNode, useContext } from "react";
 import ChevronLeftDoubleIcon from "@/components/DataDisplay/Icons/ChevronLeftDoubleIcon";
 import CloseIcon from "@/components/DataDisplay/Icons/CloseIcon";
 import { BottomLinkProps, NavigationMenuContext, NavLinkProps } from "@/components/Navigation/NavigationMenu/NavigationMenu";
 import NavLinkItem from "@/components/Navigation/NavigationMenu/NavLinkItem/NavLinkItem";
+import { groupBottomLinks } from "@/components/Navigation/NavigationMenu/utils/groupBottomLinks/groupBottomLinks";
 import {
   NAVIGATION_DENSITY_TOKENS,
   type NavigationDensity,
@@ -19,7 +20,34 @@ export interface SideBarProps {
   Search?: ReactNode;
 }
 
+// Side of the tile a highlighted link's icon sits on
+const ACTION_ICON_SIZE = 32;
+
+// Gap around a highlighted link's tile, and around the rows of their card, in theme spacing units
+const ACTION_GAP = 0.5;
+
 const buildStyles = (tokens: NavigationDensityTokens) => ({
+  // The tile of a highlighted link's icon: an action, not a page. Its radius is the theme's own, which the row's and
+  // the card's are built on
+  actionIcon: {
+    "& svg": {
+      fontSize: 18,
+    },
+    background: ({ palette }: Theme) => palette.grey[100],
+    borderRadius: ({ shape }: Theme) => `${shape.borderRadius}px`,
+    height: ACTION_ICON_SIZE,
+    minWidth: ACTION_ICON_SIZE,
+    transition: ({ transitions }: Theme) => transitions.create("background", { duration: transitions.duration.shortest }),
+  },
+  // The card the highlighted links that follow each other share: white on the side bar's grey, a soft rule around it.
+  // Its rule counts in the gap around its rows, so that its radius is its rows' plus that gap and the corners nest
+  actionsCard: {
+    background: ({ palette }: Theme) => palette.background.paper,
+    border: 1,
+    borderColor: "divider",
+    borderRadius: ({ shape, spacing }: Theme) => `calc(${shape.borderRadiusL}px + ${spacing(ACTION_GAP)})`,
+    padding: ({ spacing }: Theme) => `calc(${spacing(ACTION_GAP)} - 1px)`,
+  },
   bottomLink: {
     "& > a, & > div": {
       "& svg": {
@@ -68,15 +96,20 @@ const buildStyles = (tokens: NavigationDensityTokens) => ({
     flexDirection: "column",
     height: "100%",
   },
-  // A highlighted link stands on a card: white on the side bar's grey, a soft rule and the lightest shadow around it
+  // A row of the card, a step smaller than the pages above so that the longest label keeps clear of the card's edge.
+  // The icon's tile is as far from every side of its row, whose radius is the tile's plus that gap. No border of its
+  // own: with the card's, the tile would not fit the collapsed rail
   highlightedBottomLink: {
     "& > a, & > div": {
-      "&:hover": {
-        background: ({ palette }: Theme) => palette.grey[50],
+      "&:hover .action-icon, &.active .action-icon": {
+        background: ({ palette }: Theme) => palette.grey[200],
       },
-      background: ({ palette }: Theme) => palette.background.paper,
-      borderColor: "divider",
-      boxShadow: 1,
+      borderRadius: ({ shape }: Theme) => `${shape.borderRadiusL}px`,
+      borderWidth: 0,
+      fontSize: 14,
+      fontWeight: 500,
+      paddingX: ACTION_GAP,
+      paddingY: ACTION_GAP,
     },
   },
   iconWrapper: {
@@ -126,7 +159,11 @@ const BottomNavLink = ({
       <Tooltip title={isCollapsed ? link?.label : ""} placement="right">
         <Stack alignItems="center" spacing={1} direction="row">
           {link?.icon && (isCollapsed || !link.iconOnlyWhenCollapsed) && (
-            <Box component="span" sx={sx.iconWrapper}>
+            <Box
+              component="span"
+              className={link.highlighted ? "action-icon" : undefined}
+              sx={[sx.iconWrapper, !!link.highlighted && sx.actionIcon]}
+            >
               {link.icon}
             </Box>
           )}
@@ -244,15 +281,26 @@ const SideBar = ({ children, ...props }: SideBarProps) => {
       {/* Bottom Link */}
       {bottomLinks.length > 0 && (
         <Stack sx={styles.bottomLinkWrapper} spacing={1} whiteSpace="nowrap">
-          {bottomLinks.map((link, index) => (
-            <BottomNavLink
-              key={link.url ? `${link.url}-${index}` : index}
-              link={link}
-              NavLink={NavLink}
-              isCollapsed={isCollapsed}
-              sx={styles}
-            />
-          ))}
+          {groupBottomLinks(bottomLinks).map(({ isHighlighted, links }, groupIndex) => {
+            const items = links.map((link, index) => (
+              <BottomNavLink
+                key={link.url ? `${link.url}-${index}` : index}
+                link={link}
+                NavLink={NavLink}
+                isCollapsed={isCollapsed}
+                sx={styles}
+              />
+            ));
+
+            // The highlighted links that follow each other share one card, a rule between them
+            return isHighlighted ? (
+              <Stack key={groupIndex} sx={styles.actionsCard} spacing={ACTION_GAP} divider={<Divider flexItem sx={{ marginX: 1 }} />}>
+                {items}
+              </Stack>
+            ) : (
+              <Fragment key={groupIndex}>{items}</Fragment>
+            );
+          })}
         </Stack>
       )}
 

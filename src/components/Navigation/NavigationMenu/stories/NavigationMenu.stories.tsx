@@ -1,6 +1,7 @@
 import { Alert, Box, SvgIcon, TextField, Typography } from "@mui/material";
 import type { Meta, StoryFn } from "@storybook/react-vite";
 import { AI_ASSISTANT_GLOW_COLORS } from "@/components/DataDisplay/AiAssistant/constants";
+import FlagIcon from "@/components/DataDisplay/Icons/LineIcons/FlagIcon";
 import Logo from "@/components/DataDisplay/Logo/Logo";
 import NavigationMenu from "./NavigationMenu";
 
@@ -284,6 +285,12 @@ const AssistantUploadIcon = () => (
 export const WithHighlightedBottomLink = Template.bind({});
 WithHighlightedBottomLink.args = {
   bottomLink: [
+    {
+      highlighted: true,
+      icon: <FlagIcon />,
+      label: "Declare an event",
+      onClick: () => undefined,
+    },
     {
       highlighted: true,
       icon: <AssistantUploadIcon />,

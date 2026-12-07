@@ -77,6 +77,7 @@ declare module "@mui/material/Chip" {
     tiny: true;
     xSmall: true;
     large: true;
+    xLarge: true;
   }
   interface ChipPropsColorOverrides {
     active: true;
@@ -980,6 +981,26 @@ const commonThemeOptions: MuiThemeOptions = {
             },
             borderRadius: 20,
             height: 40,
+          }),
+        },
+        {
+          // A chip that answers a whole screen (a share to pick, say): as tall as a large button, its label as large
+          // as what is typed next to it
+          props: { size: "xLarge" },
+          style: ({ theme }) => ({
+            "& .MuiChip-deleteIcon": {
+              marginRight: 12,
+            },
+            "& .MuiChip-icon": {
+              marginLeft: 12,
+            },
+            "& .MuiChip-label": {
+              fontSize: theme.typography.pxToRem(18),
+              paddingLeft: 20,
+              paddingRight: 20,
+            },
+            borderRadius: 26,
+            height: 52,
           }),
         },
         {

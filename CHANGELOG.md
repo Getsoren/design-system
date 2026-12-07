@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.111.0](https://github.com/getsoren/design-system/compare/4.110.0...4.111.0) (2026-12-07)
+
+
+### Features
+
+* **navigation-menu:** put the highlighted bottom links that follow each other on one card ([1832397](https://github.com/getsoren/design-system/commit/1832397c0b0407a2db622d0336ca8f46fe7fe129))
+
 ## [4.110.0](https://github.com/getsoren/design-system/compare/4.109.0...4.110.0) (2026-12-04)
 
 

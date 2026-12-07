@@ -173,6 +173,7 @@ const ToggleTemplate: StoryFn<typeof ChipFilter> = () => {
   const [valueSmallToggle, setValueSmallToggle] = useState<boolean>(false);
   const [valueMediumToggle, setValueMediumToggle] = useState<boolean>(false);
   const [valueLargeToggle, setValueLargeToggle] = useState<boolean>(false);
+  const [valueXLargeToggle, setValueXLargeToggle] = useState<boolean>(false);
 
   const handleChangeSmallToggle = (newValue: boolean) => {
     setValueSmallToggle(newValue);
@@ -191,6 +192,7 @@ const ToggleTemplate: StoryFn<typeof ChipFilter> = () => {
       <ChipFilter size="small" label="Small" onCheckedChange={handleChangeSmallToggle} checked={valueSmallToggle} />
       <ChipFilter size="medium" label="Medium" onCheckedChange={handleChangeMediumToggle} checked={valueMediumToggle} />
       <ChipFilter size="large" label="Large" onCheckedChange={handleChangeLargeToggle} checked={valueLargeToggle} />
+      <ChipFilter size="xLarge" label="xLarge" onCheckedChange={setValueXLargeToggle} checked={valueXLargeToggle} />
     </Stack>
   );
 };

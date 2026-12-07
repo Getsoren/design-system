@@ -206,6 +206,8 @@ export * from "@/components/Inputs/TextFieldPassword/TextFieldPassword";
 export { default as TextFieldPassword } from "@/components/Inputs/TextFieldPassword/TextFieldPassword";
 export * from "@/components/Inputs/TextFieldPhone/TextFieldPhone";
 export { default as TextFieldPhone } from "@/components/Inputs/TextFieldPhone/TextFieldPhone";
+export * from "@/components/Inputs/TextFieldSuggestions/TextFieldSuggestions";
+export { default as TextFieldSuggestions } from "@/components/Inputs/TextFieldSuggestions/TextFieldSuggestions";
 // Layout
 export * from "@/components/Layout/Backoffice/Backoffice";
 export { default as Backoffice } from "@/components/Layout/Backoffice/Backoffice";

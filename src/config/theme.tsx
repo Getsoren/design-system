@@ -1086,7 +1086,10 @@ const commonThemeOptions: MuiThemeOptions = {
 
           return {
             ...(backgroundColor && { backgroundColor }),
-            ...(noElevation && { backgroundImage: "none", boxShadow: "none" }),
+            // A flat dialog drops the lightening of a raised surface, and hands none down either: what takes the surface's
+            // tint inside it (a card to pick, say) would otherwise be lighter than the dialog itself in dark mode. Reset
+            // on its content, since the paper sets that tint in its own inline style
+            ...(noElevation && { "& > *": { "--Paper-overlay": "none" }, backgroundImage: "none", boxShadow: "none" }),
           };
         },
         root: ({ theme }) => ({

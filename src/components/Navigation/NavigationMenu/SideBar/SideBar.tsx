@@ -69,7 +69,8 @@ const buildStyles = (tokens: NavigationDensityTokens) => ({
     flexDirection: "column",
     height: "100%",
   },
-  // A step smaller than the pages above, as the actions of a card: the longest label keeps clear of its edge
+  // A step smaller than the pages above, as the actions of a card: the longest label keeps clear of its edge. The icon's
+  // tile sits as far from every side of its row, and the radii nest: the row's is the tile's plus that gap
   highlightedBottomLink: {
     "& > a, & > div": {
       "&:hover": {
@@ -78,18 +79,19 @@ const buildStyles = (tokens: NavigationDensityTokens) => ({
         },
         background: ({ palette }: Theme) => palette.grey[50],
       },
+      borderRadius: ({ shape }: Theme) => `${shape.borderRadiusL}px`,
       fontSize: 14,
       fontWeight: 500,
-      paddingX: 1,
+      padding: 0.5,
     },
   },
   // The highlighted links that follow each other share one card: white on the side bar's grey, a soft rule around it
-  // and between them
+  // and between them. Its radius is its rows' plus its padding, so that the corners nest
   highlightedBottomLinks: {
     background: ({ palette }: Theme) => palette.background.paper,
     border: 1,
     borderColor: "divider",
-    borderRadius: ({ shape }: Theme) => `${shape.borderRadiusL}px`,
+    borderRadius: ({ shape, spacing }: Theme) => `calc(${shape.borderRadiusL}px + ${spacing(0.5)})`,
     padding: 0.5,
   },
   // An action, not a page: its icon on a grey tile, as the tiles of the app's rows
@@ -148,7 +150,7 @@ const BottomNavLink = ({
   <Box sx={[sx.bottomLink, !!link.highlighted && sx.highlightedBottomLink]}>
     <NavLinkItem component={NavLink} {...link}>
       <Tooltip title={isCollapsed ? link?.label : ""} placement="right">
-        <Stack alignItems="center" spacing={link.highlighted ? 1.5 : 1} direction="row">
+        <Stack alignItems="center" spacing={1} direction="row">
           {link?.icon && (isCollapsed || !link.iconOnlyWhenCollapsed) && (
             <Box
               component="span"

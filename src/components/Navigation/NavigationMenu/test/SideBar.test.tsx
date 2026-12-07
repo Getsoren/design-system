@@ -95,6 +95,21 @@ describe("<SideBar /> bottom links", () => {
     expect(container.querySelectorAll("a")).toHaveLength(0);
   });
 
+  it("puts the highlighted links that follow each other on one card, a rule between them", () => {
+    const { getByText } = renderSideBar({
+      bottomLink: [
+        { highlighted: true, label: "Declare an event", onClick: () => {} },
+        { highlighted: true, label: "Send a document", onClick: () => {} },
+        { label: "Support", onClick: () => {} },
+      ],
+    });
+    const card = getByText("Declare an event").closest("a")?.parentElement?.parentElement;
+
+    expect(card).toContainElement(getByText("Send a document"));
+    expect(card?.querySelectorAll("hr")).toHaveLength(1);
+    expect(card).not.toContainElement(getByText("Support"));
+  });
+
   it("shows the end adornment right after the label", () => {
     const { getByTestId } = renderSideBar({
       bottomLink: [{ endAdornment: <span data-testid="marks">Marks</span>, label: "Mobile app", onClick: () => {} }],

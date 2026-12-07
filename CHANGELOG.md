@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.112.0](https://github.com/getsoren/design-system/compare/4.111.0...4.112.0) (2026-12-07)
+
+
+### Features
+
+* **inputs:** add an extra-large chip size and a text field with suggestions ([098d7af](https://github.com/getsoren/design-system/commit/098d7afb2fbbc86e61d73e6512f934b13028f903))
+
 ## [4.111.0](https://github.com/getsoren/design-system/compare/4.110.0...4.111.0) (2026-12-07)
 
 

@@ -240,6 +240,7 @@ export * from "@/context/Permission/PermissionProvider";
 export { default as PermissionProvider } from "@/context/Permission/PermissionProvider";
 export * from "@/context/Snackbar/SnackbarProvider";
 export { default as SnackbarProvider } from "@/context/Snackbar/SnackbarProvider";
+export type { SnackbarAction } from "@/context/Snackbar/SnackbarToast";
 export type { ThemeProviderProps } from "@/context/Theme/ThemeProvider";
 export { default as ThemeProvider } from "@/context/Theme/ThemeProvider";
 // Hooks

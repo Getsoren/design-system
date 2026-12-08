@@ -1,8 +1,10 @@
-import { Alert, AlertColor, AlertProps, Snackbar } from "@mui/material";
+import { AlertColor, AlertProps, Snackbar } from "@mui/material";
 import type { SnackbarOrigin } from "@mui/material/Snackbar";
 import { createContext, ElementType, PropsWithChildren, SyntheticEvent, useCallback, useMemo, useState } from "react";
+import SnackbarToast, { SnackbarAction } from "@/context/Snackbar/SnackbarToast";
 
 interface SnackBarState {
+  action?: SnackbarAction;
   message: string;
   isOpen: boolean;
   severity: AlertColor;
@@ -11,6 +13,7 @@ interface SnackBarState {
 }
 
 interface openSnackbarParamsWithComponent {
+  action?: never;
   component: ElementType;
   severity?: never;
   message?: never;
@@ -18,8 +21,11 @@ interface openSnackbarParamsWithComponent {
 }
 
 interface openSnackbarParamsWithMessage {
+  /** A button at the message's end, « Annuler » after a close: its click also closes the snackbar */
+  action?: SnackbarAction;
   component?: never;
   severity?: AlertColor;
+  /** @deprecated The message is one dark line whatever its variant */
   variant?: AlertProps["variant"];
   message: string;
 }
@@ -60,6 +66,7 @@ const SnackbarProvider = ({
 
   const openSnackbar = useCallback((params: openSnackbarParams) => {
     setSnackbar({
+      action: params?.action,
       component: params?.component,
       isOpen: true,
       message: params?.message || "",
@@ -97,9 +104,19 @@ const SnackbarProvider = ({
         {snackbar.component ? (
           <snackbar.component />
         ) : (
-          <Alert severity={snackbar.severity} variant={snackbar.variant}>
-            {snackbar.message}
-          </Alert>
+          <SnackbarToast
+            message={snackbar.message}
+            severity={snackbar.severity}
+            action={
+              snackbar.action && {
+                label: snackbar.action.label,
+                onClick: () => {
+                  snackbar.action?.onClick();
+                  closeSnackbar();
+                },
+              }
+            }
+          />
         )}
       </Snackbar>
       {children}

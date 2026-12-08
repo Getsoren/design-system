@@ -22,7 +22,17 @@ const App = () => (
 export default App;
 ```
 
-By default, the snackbar is an Alert component. You can change it by passing a `component` props.
+By default, the snackbar is one dark line: a small icon coloured by `severity`, then the message. An `action` adds a
+button at its end, which also closes the snackbar once clicked:
+
+```typescript jsx
+openSnackbar({
+  action: { label: "Annuler", onClick: () => reopenEvent(id) },
+  message: "Événement clôturé",
+});
+```
+
+You can still replace it entirely by passing a `component` props.
 
 ```typescript jsx
 import { Button, SnackbarProvider, useSnackbar } from "@tracktor/design-system";

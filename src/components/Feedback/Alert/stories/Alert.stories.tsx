@@ -1,5 +1,6 @@
-import { AlertTitle, Stack } from "@mui/material";
+import { AlertTitle, Button, IconButton, Link, Stack } from "@mui/material";
 import type { Meta, StoryFn } from "@storybook/react-vite";
+import CloseIcon from "@/components/DataDisplay/Icons/CloseIcon";
 import Alert from "./Alert";
 
 const Template: StoryFn<typeof Alert> = (args) => (
@@ -61,6 +62,47 @@ const TemplateWithTitle: StoryFn<typeof Alert> = (args) => (
   </Stack>
 );
 
+const TemplateWithAction: StoryFn<typeof Alert> = (args) => (
+  <Stack spacing={2} alignItems="stretch" justifyContent="center" sx={{ height: "100%", width: "100%" }}>
+    <Alert
+      severity="info"
+      action={
+        <Link component="button" variant="body2" color="inherit" underline="always">
+          Details
+        </Link>
+      }
+      {...args}
+    >
+      A text action sits on the message's line, as far from the edge as the icon.
+    </Alert>
+    <Alert
+      severity="warning"
+      action={
+        <Button color="inherit" size="xSmall">
+          Undo
+        </Button>
+      }
+      {...args}
+    >
+      A button action keeps MUI's offsets.
+    </Alert>
+    <Alert
+      severity="success"
+      action={
+        <IconButton color="inherit" size="small">
+          <CloseIcon fontSize="small" />
+        </IconButton>
+      }
+      {...args}
+    >
+      An icon button too.
+    </Alert>
+    <Alert severity="error" onClose={() => {}} {...args}>
+      As the close button.
+    </Alert>
+  </Stack>
+);
+
 export const Standard = Template.bind({});
 Standard.args = {
   variant: "standard",
@@ -83,6 +125,9 @@ Square.args = {
 
 export const WithTitle = TemplateWithTitle.bind({});
 WithTitle.args = {};
+
+export const WithAction = TemplateWithAction.bind({});
+WithAction.args = {};
 
 export default {
   component: Alert,

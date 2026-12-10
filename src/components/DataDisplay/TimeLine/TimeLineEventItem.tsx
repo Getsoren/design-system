@@ -1,9 +1,9 @@
 import { isString } from "@getsoren/react-utils";
 import { Box, Chip, Collapse as CollapseMui, Divider, Stack, Tooltip, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
+import ExpandChevron from "@/components/DataDisplay/ExpandChevron/ExpandChevron";
 import FileViewer from "@/components/DataDisplay/FileViewer/FileViewer";
 import ArrowRightIcon from "@/components/DataDisplay/Icons/ArrowRightIcon";
-import ChevronIcon from "@/components/DataDisplay/Icons/ChevronIcon";
 import StatusIcon from "@/components/DataDisplay/StatusIcon/StatusIcon";
 import { TimeLineProps } from "@/components/DataDisplay/TimeLine/TimeLine";
 
@@ -95,14 +95,7 @@ const TimeLineEventItem = ({
               >
                 {title}
               </Typography>
-              {hasCollapse && (
-                <ChevronIcon
-                  sx={{
-                    transform: isCollapseOpen ? "rotate(180deg)" : "rotate(0deg)",
-                    transition: "transform 0.3s",
-                  }}
-                />
-              )}
+              {hasCollapse && <ExpandChevron expanded={isCollapseOpen} />}
             </Stack>
             {tag && <Chip color={tag?.color || "default"} label={tag?.label} size="xSmall" variant="outlined" />}
             {subtitle &&

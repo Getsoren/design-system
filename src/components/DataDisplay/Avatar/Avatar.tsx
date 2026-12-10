@@ -1,12 +1,13 @@
 import { Box, Avatar as MuiAvatar, AvatarProps as MuiAvatarProps, SxProps, Theme } from "@mui/material";
 import { OverridableComponent } from "@mui/material/OverridableComponent";
 import { ElementType, forwardRef } from "react";
+import pxToRem from "@/utils/pxToRem";
 
 export type AvatarProps<C extends ElementType = "div"> = {
   secondarySrc?: string;
   secondaryAvatarProps?: Omit<MuiAvatarProps, "src">;
   showSecondaryAvatar?: boolean;
-  size?: "small" | "medium" | "large";
+  size?: "xSmall" | "small" | "medium" | "large";
 } & Omit<MuiAvatarProps<C>, keyof OverridableComponent<any>>;
 
 const SIZES = {
@@ -22,7 +23,38 @@ const SIZES = {
     primary: 24,
     secondary: 16,
   },
+  xSmall: {
+    primary: 16,
+    secondary: 10,
+  },
 } as const;
+
+/**
+ * The initials' size where the theme's does not fit the disc
+ */
+const FONT_SIZES: Partial<Record<NonNullable<AvatarProps["size"]>, string>> = {
+  xSmall: pxToRem(9),
+};
+
+/**
+ * What centres the initials on the disc where the font's rounding does not. At 9px, Chrome rounds the font's ascent
+ * and descent to whole pixels, which lifts the letters about 0.7px above the centre: a pixel at the top brings them
+ * back. Only on initials: an image or an icon is centred already.
+ */
+const INITIALS_OFFSETS: Partial<Record<NonNullable<AvatarProps["size"]>, string>> = {
+  xSmall: "1px",
+};
+
+/**
+ * The primary disc's size, and its initials' size and offset when the theme's do not fit
+ */
+const getSizeSx = (size: AvatarProps["size"], hasInitials: boolean) =>
+  size && {
+    fontSize: FONT_SIZES[size],
+    height: SIZES[size].primary,
+    paddingTop: hasInitials ? INITIALS_OFFSETS[size] : undefined,
+    width: SIZES[size].primary,
+  };
 
 type SizeValue = number | string;
 
@@ -72,6 +104,9 @@ const Avatar = forwardRef(
     { secondarySrc, secondaryAvatarProps, showSecondaryAvatar, size, sx, ...props }: AvatarProps<C>,
     ref: MuiAvatarProps["ref"],
   ) => {
+    // Letters in the disc, rather than a picture or an icon
+    const hasInitials = typeof props.children === "string" && !props.src;
+
     if (showSecondaryAvatar !== false && (secondarySrc || showSecondaryAvatar || secondaryAvatarProps)) {
       const { sx: secondarySx, ...restSecondaryAvatarProps } = secondaryAvatarProps || {};
       const primaryWidth = size ? SIZES[size].primary : parseSize(isValidSx(sx) ? sx.width : undefined);
@@ -121,10 +156,7 @@ const Avatar = forwardRef(
             {...props}
             ref={ref}
             sx={{
-              ...(size && {
-                height: SIZES[size].primary,
-                width: SIZES[size].primary,
-              }),
+              ...getSizeSx(size, hasInitials),
               ...sx,
             }}
           />
@@ -150,7 +182,7 @@ const Avatar = forwardRef(
         {...props}
         ref={ref}
         sx={{
-          ...(size && { height: SIZES[size].primary, width: SIZES[size].primary }),
+          ...getSizeSx(size, hasInitials),
           ...sx,
         }}
       />

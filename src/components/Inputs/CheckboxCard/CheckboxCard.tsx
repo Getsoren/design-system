@@ -282,6 +282,8 @@ const CheckboxCard = ({
         (theme) => ({
           // Hovered or focused with the keyboard, the card greys like a clickable Card, and keeps its outline
           "&:hover, &.Mui-focusVisible": { backgroundColor: theme.palette.action.hover },
+          // The grey above is its focus state: no ring on top
+          "&.Mui-focusVisible": { outline: 0 },
           alignItems: "stretch",
           backgroundColor: selected ? theme.palette.action.hover : theme.palette.background.paper,
           // On a raised surface in dark mode (a popover, a dialog), the paper's colour alone is darker than the surface around

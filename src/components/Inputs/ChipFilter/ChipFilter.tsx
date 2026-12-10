@@ -1,4 +1,5 @@
 import {
+  Box,
   Button,
   Checkbox,
   Chip,
@@ -14,7 +15,7 @@ import {
   Tooltip,
 } from "@mui/material";
 import { MouseEvent, ReactNode, useEffect, useState } from "react";
-import ChevronIcon from "@/components/DataDisplay/Icons/ChevronIcon";
+import ExpandChevron from "@/components/DataDisplay/ExpandChevron/ExpandChevron";
 import CloseIcon from "@/components/DataDisplay/Icons/CloseIcon";
 import InfoIcon from "@/components/DataDisplay/Icons/InfoIcon";
 import useMenu from "@/hooks/useMenu/useMenu";
@@ -39,6 +40,10 @@ interface ChipFilterBaseProps<T = OptionValue> {
    * The label of the chip filter.
    */
   label?: ChipProps["label"];
+  /**
+   * A count dimmed after the label, e.g. the rows the filter would keep. Left out while what is counted loads.
+   */
+  count?: number;
   /**
    * The label displayed in the menu for the chip filter, only with multiple options.
    */
@@ -197,6 +202,7 @@ function ChipFilter<T = OptionValue>(props: ChipFilterMultipleProps<T>): ReactNo
 /**
  * ChipFilter component that can function as a toggle, single selection, or multiple selection filter.
  * @param label
+ * @param count
  * @param value
  * @param onChange
  * @param checked
@@ -218,6 +224,7 @@ function ChipFilter<T = OptionValue>(props: ChipFilterMultipleProps<T>): ReactNo
 // eslint-disable-next-line no-redeclare,react/function-component-definition
 function ChipFilter<T = OptionValue>({
   label,
+  count,
   value,
   onChange,
   checked,
@@ -418,6 +425,8 @@ function ChipFilter<T = OptionValue>({
     return label;
   };
 
+  const chipLabel = getChipLabel();
+
   /**
    * Sync internal state when controlled props change externally (e.g. parent reset).
    */
@@ -437,16 +446,31 @@ function ChipFilter<T = OptionValue>({
       <Chip
         disabled={disabled}
         size={size}
-        label={getChipLabel()}
+        label={
+          count === undefined ? (
+            chipLabel
+          ) : (
+            <Stack direction="row" alignItems="center" component="span" sx={{ gap: 1 }}>
+              {chipLabel}
+              {/* Dimmed on the grey chip as on the active one, whose text is the contrast colour */}
+              <Box
+                component="span"
+                sx={{ fontVariantNumeric: "tabular-nums", ...(hasValue ? { opacity: 0.7 } : { color: "text.secondary" }) }}
+              >
+                {count}
+              </Box>
+            </Stack>
+          )
+        }
         variant={variant}
         deleteIcon={
           hasOptions && isArrayOfOptions ? (
             <DeleteIconWrapper>
-              <ChevronIcon
+              <ExpandChevron
+                expanded={isMenuOpen}
                 fontSize="small"
                 sx={{
-                  transform: isMenuOpen ? "rotate(180deg)" : "rotate(0deg)",
-                  transition: "opacity 0.2s ease-in-out",
+                  transition: "transform 0.2s ease-in-out, opacity 0.2s ease-in-out",
                   ...(hasValue && {
                     ".MuiChip-root:hover &": {
                       opacity: 0,

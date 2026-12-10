@@ -6,6 +6,9 @@ const avatarSrc = "https://avatars.githubusercontent.com/u/16801167?s=200&v=4";
 
 const TemplateSize: StoryFn<typeof Avatar> = (args) => (
   <Stack direction="row" spacing={2} alignItems="center" justifyContent="center" height="100%">
+    <Avatar size="xSmall" {...args}>
+      XS
+    </Avatar>
     <Avatar size="small" {...args}>
       S
     </Avatar>
@@ -20,6 +23,7 @@ const TemplateSize: StoryFn<typeof Avatar> = (args) => (
 
 const TemplateDouble: StoryFn<typeof Avatar> = (args) => (
   <Stack direction="row" spacing={2} alignItems="center" justifyContent="center" height="100%">
+    <Avatar src={args?.src || avatarSrc} size="xSmall" {...args} />
     <Avatar src={args?.src || avatarSrc} size="small" {...args} />
     <Avatar src={args?.src || avatarSrc} size="medium" {...args} />
     <Avatar src={args?.src || avatarSrc} size="large" {...args} />

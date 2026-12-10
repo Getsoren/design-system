@@ -249,11 +249,26 @@ const commonThemeOptions: MuiThemeOptions = {
   components: {
     MuiAlert: {
       styleOverrides: {
+        // A text action (a link) sits on the message's first line, as far from the right edge as the icon from the left
+        // one. A button keeps MUI's offsets, which centre it on that line and line its glyph up with the edge.
+        action: {
+          "&:not(:has(.MuiButtonBase-root))": {
+            marginRight: 0,
+            paddingTop: 8,
+          },
+        },
         root: ({ ownerState, theme }) => ({
           ...(!ownerState.square && { borderRadius: theme.shape.borderRadiusL }),
           ...(ownerState.variant === "standard" && {
             border: `solid 1px ${theme.palette[ownerState.severity || "success"].main}`,
           }),
+          // On the light standard alert, MUI's main tone is too pale on the tinted background (an orange or a green
+          // barely reads): the icon takes the dark tone, the one of the outlined chips, close to the text's. Set from the
+          // root, as MUI sets it. The dark theme keeps the main tone, which is the lighter one there.
+          ...(ownerState.variant === "standard" &&
+            theme.palette.mode === "light" && {
+              "& .MuiAlert-icon": { color: theme.palette[ownerState.severity || "success"].dark },
+            }),
         }),
       },
       variants: [
@@ -788,6 +803,22 @@ const commonThemeOptions: MuiThemeOptions = {
           }),
         },
       ],
+    },
+    MuiButtonBase: {
+      styleOverrides: {
+        // MUI takes the browser's focus ring off every ButtonBase and draws focus with a ripple or a background, which a
+        // bare ButtonBase has neither of: it gets a ring, under the keyboard's focus only. The components built on it
+        // (a focus ripple, their own focus class or their own MUI root class) keep their focus state.
+        root: ({ ownerState, theme }) =>
+          ownerState.focusRipple || ownerState.focusVisibleClassName || /\bMui(?!ButtonBase-)\w+-root\b/.test(ownerState.className ?? "")
+            ? {}
+            : {
+                "&.Mui-focusVisible": {
+                  outline: `2px solid ${theme.palette.primary.main}`,
+                  outlineOffset: 2,
+                },
+              },
+      },
     },
     MuiCard: {
       defaultProps: {

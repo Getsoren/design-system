@@ -10,6 +10,8 @@ const AiAssistantSuggestion = ({ children, onClick, dataTestId, ...dataAttribute
     data-testid={dataTestId}
     sx={{
       "&:hover, &:focus-visible": { backgroundColor: "action.hover" },
+      // The grey above is its focus state: no ring on top
+      "&.Mui-focusVisible": { outline: 0 },
       border: 1,
       borderColor: "divider",
       borderRadius: ({ shape }) => `${shape.borderRadiusL}px`,

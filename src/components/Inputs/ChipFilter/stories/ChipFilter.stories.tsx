@@ -197,6 +197,17 @@ const ToggleTemplate: StoryFn<typeof ChipFilter> = () => {
   );
 };
 
+const WithCountTemplate: StoryFn<typeof ChipFilter> = () => {
+  const [checked, setChecked] = useState(false);
+
+  return (
+    <Stack direction="row" spacing={2} alignItems="center" justifyContent="center" height="100%">
+      <ChipFilter size="large" label="Loxam" count={12} checked={checked} onCheckedChange={setChecked} />
+      <ChipFilter size="large" label="Kiloutou" count={0} checked={false} disabled />
+    </Stack>
+  );
+};
+
 export const Basic = Template.bind({});
 Basic.args = {};
 
@@ -238,6 +249,9 @@ export const ApplyOnSelect = Template.bind({});
 ApplyOnSelect.args = {
   applyOnSelect: true,
 };
+
+export const WithCount = WithCountTemplate.bind({});
+WithCount.args = {};
 
 export const DenseMenu = DenseMenuTemplate.bind({});
 DenseMenu.args = {};

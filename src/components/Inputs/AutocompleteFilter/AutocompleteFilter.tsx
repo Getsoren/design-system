@@ -42,7 +42,7 @@ import {
   useRef,
   useState,
 } from "react";
-import ChevronIcon from "@/components/DataDisplay/Icons/ChevronIcon";
+import ExpandChevron from "@/components/DataDisplay/ExpandChevron/ExpandChevron";
 import CloseIcon from "@/components/DataDisplay/Icons/CloseIcon";
 import useTranslation from "@/hooks/useTranslation/useTranslation";
 import pxToRem from "@/utils/pxToRem";
@@ -161,7 +161,7 @@ const checkboxStyle = { padding: 0, paddingRight: 1 };
 /** Widest a filled filter may get before its summary ellipsises */
 const FILLED_MAX_WIDTH = 260;
 
-/** A flat colour as a background layer, so rest and hover tints can stack */
+/** A flat colour as a background layer, laid over the filter's grey */
 const overlay = (color: string) => `linear-gradient(${color}, ${color})`;
 
 const getChipStyle = (size: "xSmall" | "small" | "medium") => {
@@ -783,14 +783,7 @@ const AutocompleteFilter = <
                     <CloseIcon />
                   </IconButton>
                 ) : (
-                  <ChevronIcon
-                    fontSize="small"
-                    sx={{
-                      cursor: "pointer",
-                      transform: internalOpen ? "rotate(180deg)" : "rotate(0deg)",
-                      transition: "transform 0.2s ease-in-out",
-                    }}
-                  />
+                  <ExpandChevron expanded={internalOpen} fontSize="small" sx={{ cursor: "pointer" }} />
                 )}
               </InputAdornment>
             );
@@ -804,8 +797,6 @@ const AutocompleteFilter = <
                   color: hasValue ? "text.contrast" : "text.primary",
                   position: "absolute",
                   right: 5,
-                  transform: internalOpen ? "rotate(180deg)" : "rotate(0deg)",
-                  transition: "transform 0.2s ease-in-out",
                 }}
               >
                 {isClearable && (
@@ -850,11 +841,12 @@ const AutocompleteFilter = <
                   </IconButton>
                 )}
 
-                <ChevronIcon
+                <ExpandChevron
+                  expanded={internalOpen}
                   fontSize="small"
                   sx={{
                     cursor: "pointer",
-                    transition: "opacity 0.2s ease-in-out",
+                    transition: "transform 0.2s ease-in-out, opacity 0.2s ease-in-out",
                     ...(isClearable && {
                       ".MuiTextField-root:hover &": {
                         opacity: 0,
@@ -1021,12 +1013,10 @@ const AutocompleteFilter = <
               }),
               ...(isFilledVariant && {
                 "& .MuiInputBase-root": {
+                  // The theme's grey surfaces' hover, one grey up: a light overlay would melt into a lighter surface beneath,
+                  // as a popover's in the dark theme. A set filter keeps its selected tint over it.
                   "&:hover": {
-                    // Overlays stack as background layers, so a set filter keeps its selected tint and gains the hover one on top
-                    backgroundImage: (theme: Theme) =>
-                      hasValue
-                        ? `${overlay(theme.palette.action.selected)}, ${overlay(theme.palette.action.hover)}`
-                        : overlay(theme.palette.action.hover),
+                    backgroundColor: "grey.200",
                   },
                   backgroundColor: "grey.100",
                   ...(hasValue && {

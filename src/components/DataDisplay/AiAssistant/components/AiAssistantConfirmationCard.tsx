@@ -83,6 +83,8 @@ const AiAssistantConfirmationCard = ({
             data-testid={`${dataTestId}Open`}
             sx={{
               "&::after": { content: '""', inset: 0, position: "absolute" },
+              // The card draws the ring around itself: none on the button
+              "&.Mui-focusVisible": { outline: 0 },
               font: "inherit",
               justifyContent: "flex-start",
               position: "static",

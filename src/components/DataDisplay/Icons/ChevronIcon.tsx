@@ -1,8 +1,8 @@
-import { SvgIcon, SvgIconProps, SxProps } from "@mui/material";
+import { SvgIcon, SvgIconProps, SxProps, Theme } from "@mui/material";
 
 interface CloseIconProps {
   color?: string;
-  sx?: SxProps;
+  sx?: SxProps<Theme>;
   fontSize?: SvgIconProps["fontSize"];
 }
 

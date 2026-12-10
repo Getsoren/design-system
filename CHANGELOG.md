@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.113.0](https://github.com/getsoren/design-system/compare/4.112.1...4.113.0) (2026-12-10)
+
+
+### Features
+
+* **avatar:** add xSmall size option and update related styles ([7a3139f](https://github.com/getsoren/design-system/commit/7a3139f5628d8f387185e1886e781cbaa7ce8687))
+
 ## [4.112.1](https://github.com/getsoren/design-system/compare/4.112.0...4.112.1) (2026-12-07)
 
 

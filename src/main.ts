@@ -95,6 +95,7 @@ export { default as PuzzleIcon } from "@/components/DataDisplay/Icons/LineIcons/
 export { default as RotateCcwIcon } from "@/components/DataDisplay/Icons/LineIcons/RotateCcwIcon";
 export { default as SettingsIcon } from "@/components/DataDisplay/Icons/LineIcons/SettingsIcon";
 export { default as SmartphoneIcon } from "@/components/DataDisplay/Icons/LineIcons/SmartphoneIcon";
+export { default as SparklesIcon } from "@/components/DataDisplay/Icons/LineIcons/SparklesIcon";
 export { default as ThumbsDownIcon } from "@/components/DataDisplay/Icons/LineIcons/ThumbsDownIcon";
 export { default as TriangleAlertIcon } from "@/components/DataDisplay/Icons/LineIcons/TriangleAlertIcon";
 export { default as TruckIcon } from "@/components/DataDisplay/Icons/LineIcons/TruckIcon";

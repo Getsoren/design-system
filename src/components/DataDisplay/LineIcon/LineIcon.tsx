@@ -35,6 +35,7 @@ import PuzzleIcon from "@/components/DataDisplay/Icons/LineIcons/PuzzleIcon";
 import RotateCcwIcon from "@/components/DataDisplay/Icons/LineIcons/RotateCcwIcon";
 import SettingsIcon from "@/components/DataDisplay/Icons/LineIcons/SettingsIcon";
 import SmartphoneIcon from "@/components/DataDisplay/Icons/LineIcons/SmartphoneIcon";
+import SparklesIcon from "@/components/DataDisplay/Icons/LineIcons/SparklesIcon";
 import ThumbsDownIcon from "@/components/DataDisplay/Icons/LineIcons/ThumbsDownIcon";
 import TriangleAlertIcon from "@/components/DataDisplay/Icons/LineIcons/TriangleAlertIcon";
 import TruckIcon from "@/components/DataDisplay/Icons/LineIcons/TruckIcon";
@@ -86,6 +87,7 @@ export const LINE_ICONS = {
   "rotate-ccw": RotateCcwIcon,
   settings: SettingsIcon,
   smartphone: SmartphoneIcon,
+  sparkles: SparklesIcon,
   "thumbs-down": ThumbsDownIcon,
   "triangle-alert": TriangleAlertIcon,
   truck: TruckIcon,

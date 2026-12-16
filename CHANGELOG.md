@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.114.0](https://github.com/getsoren/design-system/compare/4.113.0...4.114.0) (2026-12-16)
+
+
+### Features
+
+* **icons:** add SparklesIcon to the line icons ([dec44c8](https://github.com/getsoren/design-system/commit/dec44c8f61276db00247b2db81ca8d2bb96547ed))
+
 ## [4.113.0](https://github.com/getsoren/design-system/compare/4.112.1...4.113.0) (2026-12-10)
 
 

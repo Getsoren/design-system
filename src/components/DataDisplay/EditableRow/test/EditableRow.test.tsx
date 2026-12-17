@@ -30,6 +30,8 @@ describe("Test <EditableRow/>", () => {
     const { getByText, rerender } = render(<EditableRow label="Rain">Yes</EditableRow>);
 
     expect(getComputedStyle(getByText("Rain")).position).toBe("absolute");
+    // A pixel, not the whole of its container, which would then scroll
+    expect(getComputedStyle(getByText("Rain")).width).toBe("1px");
 
     rerender(
       <EditableRow label="Rain" showLabel>

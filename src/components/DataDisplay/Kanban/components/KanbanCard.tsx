@@ -74,6 +74,7 @@ const KanbanCard = memo(({ item, activeItemId, gutterSize, onClickItem, variant 
     imageTitle,
     headerTitle,
     titleLineClamp,
+    titleTag,
   } = item;
 
   const { palette } = useTheme();
@@ -114,6 +115,25 @@ const KanbanCard = memo(({ item, activeItemId, gutterSize, onClickItem, variant 
 
   const tagElement = <Chip label={tag} variant="rounded" color="default" size="small" />;
 
+  const titleElement = (
+    <Typography noWrap={!isMultiLineTitle} variant="h6" sx={titleSx}>
+      {/* On the text alone: the tag may say something of its own on hover */}
+      <Tooltip
+        title={title}
+        enterDelay={TOOLTIP_DELAYS.enterDelay}
+        enterNextDelay={TOOLTIP_DELAYS.enterNextDelay}
+        slotProps={{ popper: POPPER_KANBAN }}
+      >
+        <span>{title}</span>
+      </Tooltip>
+      {titleTag && (
+        <Box component="span" sx={{ display: "inline-flex", marginLeft: 0.75, verticalAlign: "middle" }}>
+          {titleTag}
+        </Box>
+      )}
+    </Typography>
+  );
+
   const renderPrimary = () => {
     const hasBottomContent = (subtitles && subtitles.length > 0) || Footer || RightFooter;
 
@@ -135,16 +155,9 @@ const KanbanCard = memo(({ item, activeItemId, gutterSize, onClickItem, variant 
               </Tooltip>
             )}
             <Stack direction="row" alignItems="flex-start" spacing={1}>
-              <Tooltip
-                title={title}
-                enterDelay={TOOLTIP_DELAYS.enterDelay}
-                enterNextDelay={TOOLTIP_DELAYS.enterNextDelay}
-                slotProps={{ popper: POPPER_KANBAN }}
-              >
-                <Typography noWrap={!isMultiLineTitle} variant="h6" flex={1} sx={titleSx}>
-                  {title}
-                </Typography>
-              </Tooltip>
+              <Box flex={1} minWidth={0}>
+                {titleElement}
+              </Box>
               {tagElement}
             </Stack>
             {subtitle && renderSubtitleItem(subtitle, 0)}
@@ -182,16 +195,7 @@ const KanbanCard = memo(({ item, activeItemId, gutterSize, onClickItem, variant 
               {imageElement}
               <Stack sx={{ flex: 1, overflow: "hidden", position: "relative", whiteSpace: "nowrap" }}>
                 <Stack flex={1} overflow="hidden">
-                  <Tooltip
-                    title={title}
-                    enterDelay={TOOLTIP_DELAYS.enterDelay}
-                    enterNextDelay={TOOLTIP_DELAYS.enterNextDelay}
-                    slotProps={{ popper: POPPER_KANBAN }}
-                  >
-                    <Typography noWrap={!isMultiLineTitle} variant="h6" sx={titleSx}>
-                      {title}
-                    </Typography>
-                  </Tooltip>
+                  {titleElement}
                   {subtitleList}
                 </Stack>
                 {footerElement}
@@ -208,16 +212,7 @@ const KanbanCard = memo(({ item, activeItemId, gutterSize, onClickItem, variant 
         <Stack sx={{ flex: 1, overflow: "hidden", position: "relative", whiteSpace: "nowrap" }}>
           <Stack direction="row" spacing={1} flex={1}>
             <Stack flex={1} overflow="hidden">
-              <Tooltip
-                title={title}
-                enterDelay={TOOLTIP_DELAYS.enterDelay}
-                enterNextDelay={TOOLTIP_DELAYS.enterNextDelay}
-                slotProps={{ popper: POPPER_KANBAN }}
-              >
-                <Typography noWrap={!isMultiLineTitle} variant="h6" sx={titleSx}>
-                  {title}
-                </Typography>
-              </Tooltip>
+              {titleElement}
             </Stack>
             {tagElement}
           </Stack>

@@ -23,6 +23,7 @@ export default {
   files: "Fichiers",
   helpful: "Utile",
   increment: "Augmenter",
+  loading: "Chargement…",
   messages: "Messages",
   month: "Mois",
   newConversation: "Nouvelle conversation",

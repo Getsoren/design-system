@@ -1,0 +1,1 @@
+import{i as e}from"./preload-helper-xPQekRTU.js";import{_ as t,g as n,v as r,y as i}from"./iframe-R3jjla3o.js";import{n as a,t as o}from"./lineIcon-D-cSejTR.js";var s,c=e((()=>{o(),t(),s=a(i(n,{children:[r(`path`,{d:`M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z`}),r(`path`,{d:`M4 22v-7`})]}))}));export{c as n,s as t};

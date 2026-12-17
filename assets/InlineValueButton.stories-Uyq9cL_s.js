@@ -1,5 +1,0 @@
-import{i as e}from"./preload-helper-xPQekRTU.js";import{_ as t,b as n,dt as r,v as i}from"./iframe-B4lS6KeE.js";import{n as a,t as o}from"./InlineValueButton-YQolR678.js";var s,c,l,u,d;e((()=>{n(),a(),t(),s=e=>i(r,{direction:`row`,spacing:2,alignItems:`center`,justifyContent:`center`,height:`100%`,children:i(o,{...e})}),c=s.bind({}),c.args={children:`Mon 7 Dec`,emphasized:!0},l=s.bind({}),l.args={children:`Mon 7 Dec`,emphasized:!0,warned:!0},u={component:o,title:`Components/Inputs/InlineValueButton`},c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`args => <Stack direction="row" spacing={2} alignItems="center" justifyContent="center" height="100%">
-    <InlineValueButton {...args} />
-  </Stack>`,...c.parameters?.docs?.source}}},l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`args => <Stack direction="row" spacing={2} alignItems="center" justifyContent="center" height="100%">
-    <InlineValueButton {...args} />
-  </Stack>`,...l.parameters?.docs?.source}}},d=[`Basic`,`Warned`]}))();export{c as Basic,l as Warned,d as __namedExportsOrder,u as default};

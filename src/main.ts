@@ -52,6 +52,7 @@ export { default as CalendarRangeIcon } from "@/components/DataDisplay/Icons/Cal
 export { default as DownloadIcon } from "@/components/DataDisplay/Icons/DownloadIcon";
 export { default as DropZoneIcon } from "@/components/DataDisplay/Icons/DropZoneIcon";
 export { default as ErrorIllustration } from "@/components/DataDisplay/Icons/ErrorIllustration";
+export { default as ExcavatorIcon } from "@/components/DataDisplay/Icons/ExcavatorIcon";
 export { default as ExcavatorPlusIcon } from "@/components/DataDisplay/Icons/ExcavatorPlusIcon";
 export { default as FilePlusIcon } from "@/components/DataDisplay/Icons/FilePlusIcon";
 export { default as HardHatOutlinedIcon } from "@/components/DataDisplay/Icons/HardHatOutlinedIcon";

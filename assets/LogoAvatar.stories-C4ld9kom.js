@@ -1,0 +1,13 @@
+import{i as e}from"./preload-helper-xPQekRTU.js";import{_ as t,b as n,dt as r,v as i}from"./iframe-B6VSz51w.js";import{n as a,t as o}from"./SearchIcon-FMI27cKu.js";import{n as s,t as c}from"./LogoAvatar-D5GF-9pY.js";var l,u,d,f,p,m,h,g,_;e((()=>{n(),a(),s(),t(),l=e=>i(r,{spacing:2,height:`100%`,alignItems:`center`,justifyContent:`center`,children:i(c,{...e})}),u=l.bind({}),d=l.bind({}),d.args={alt:`Soren`,src:`https://placehold.co/80x80?text=S`},f=l.bind({}),f.args={src:`wrong-path.jpg`},p=l.bind({}),p.args={fallbackIcon:i(o,{})},m=l.bind({}),m.args={size:72},h=()=>i(r,{direction:`row`,spacing:2,height:`100%`,alignItems:`center`,justifyContent:`center`,children:[20,24,32,40,72].map(e=>i(c,{size:e,src:`https://placehold.co/144x144?text=S`,alt:`Soren`},e))}),g={component:c,title:`Components/Data Display/LogoAvatar`},u.parameters={...u.parameters,docs:{...u.parameters?.docs,source:{originalSource:`args => <Stack spacing={2} height="100%" alignItems="center" justifyContent="center">
+    <LogoAvatar {...args} />
+  </Stack>`,...u.parameters?.docs?.source}}},d.parameters={...d.parameters,docs:{...d.parameters?.docs,source:{originalSource:`args => <Stack spacing={2} height="100%" alignItems="center" justifyContent="center">
+    <LogoAvatar {...args} />
+  </Stack>`,...d.parameters?.docs?.source}}},f.parameters={...f.parameters,docs:{...f.parameters?.docs,source:{originalSource:`args => <Stack spacing={2} height="100%" alignItems="center" justifyContent="center">
+    <LogoAvatar {...args} />
+  </Stack>`,...f.parameters?.docs?.source}}},p.parameters={...p.parameters,docs:{...p.parameters?.docs,source:{originalSource:`args => <Stack spacing={2} height="100%" alignItems="center" justifyContent="center">
+    <LogoAvatar {...args} />
+  </Stack>`,...p.parameters?.docs?.source}}},m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`args => <Stack spacing={2} height="100%" alignItems="center" justifyContent="center">
+    <LogoAvatar {...args} />
+  </Stack>`,...m.parameters?.docs?.source}}},h.parameters={...h.parameters,docs:{...h.parameters?.docs,source:{originalSource:`() => <Stack direction="row" spacing={2} height="100%" alignItems="center" justifyContent="center">
+    {[20, 24, 32, 40, 72].map(size => <LogoAvatar key={size} size={size} src="https://placehold.co/144x144?text=S" alt="Soren" />)}
+  </Stack>`,...h.parameters?.docs?.source},description:{story:`The corners shrink with the logo, up to the theme's radius`,...h.parameters?.docs?.description}}},_=[`Basic`,`WithImage`,`BrokenImage`,`CustomFallbackIcon`,`CustomSize`,`Sizes`]}))();export{u as Basic,f as BrokenImage,p as CustomFallbackIcon,m as CustomSize,h as Sizes,d as WithImage,_ as __namedExportsOrder,g as default};

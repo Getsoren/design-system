@@ -1,4 +1,5 @@
 import type { Meta } from "@storybook/react-vite";
+import Chip from "@/components/DataDisplay/Chip/Chip";
 import InfiniteScrollTemplate from "@/components/DataDisplay/Kanban/stories/Templates/InfiniteScrollTemplate";
 import {
   ACTION_ITEM_TEMPLATE,
@@ -256,6 +257,22 @@ TitleMultiLine.args = {
     statuses: [
       { label: "En cours", name: "inprogress" },
       { label: "Terminé", name: "done" },
+    ],
+  }),
+};
+
+export const TitleTag = Template.bind({});
+TitleTag.args = {
+  data: kanbanDataGenerator(1, {
+    itemsPerColumn: [2],
+    itemTemplates: [
+      { tag: "N° 1042", title: "Excavator 9-10T", titleLineClamp: 2, titleTag: <Chip label="Driver" size="xSmall" variant="rounded" /> },
+      {
+        tag: "N° 1043",
+        title: "Telescopic handler with a 17 m boom and forks",
+        titleLineClamp: 2,
+        titleTag: <Chip label="Driver" size="xSmall" variant="rounded" />,
+      },
     ],
   }),
 };

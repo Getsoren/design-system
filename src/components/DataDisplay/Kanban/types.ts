@@ -66,6 +66,10 @@ export interface KanbanDataItemProps {
   subtitles?: SubtitleDataItemProps[];
   tag: string;
   titleLineClamp?: number;
+  /**
+   * A tag at the end of the title's text, after its last word whatever its lines.
+   */
+  titleTag?: ReactNode;
   Footer?: ReactNode;
   RightFooter?: ReactNode;
 }

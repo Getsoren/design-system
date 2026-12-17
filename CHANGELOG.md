@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.115.0](https://github.com/getsoren/design-system/compare/4.114.0...4.115.0) (2026-12-17)
+
+
+### Features
+
+* **autocomplete-inline:** enhance option selection behavior and update documentation ([5e9e6e7](https://github.com/getsoren/design-system/commit/5e9e6e77d0a473f7fc0c070cf7e8d35af891a692))
+* **autocomplete-inline:** pick a value that reads as text ([9ab27d2](https://github.com/getsoren/design-system/commit/9ab27d228347cf4d935e4ffbf42e81263218995c))
+* **autocomplete-panel-list:** add AutocompletePanelList component and integrate it into AutocompleteInline ([a802206](https://github.com/getsoren/design-system/commit/a802206e7fd32eb4716cbe7aecf6bfe4b0a5ffb4))
+* **icons:** add ExcavatorIcon component ([9da7ff2](https://github.com/getsoren/design-system/commit/9da7ff2917167499120fe60aad789517a5f72221))
+* **kanban-card:** add titleTag prop to display a tag after the title ([cc864e0](https://github.com/getsoren/design-system/commit/cc864e06f9cb77fb243a54e0e93267f8b648ff30))
+* **mobile-app-phone:** show the mobile app's QR code on a phone ([a1e7b2f](https://github.com/getsoren/design-system/commit/a1e7b2f407f0e15844a172efb392509b4dd5bd1a))
+
+
+### Bug Fixes
+
+* **visually-hidden:** size the hidden box in pixels ([392679d](https://github.com/getsoren/design-system/commit/392679dcfc7d95475368f80ffe732a9ceed466e7))
+
 ## [4.114.0](https://github.com/getsoren/design-system/compare/4.113.0...4.114.0) (2026-12-16)
 
 

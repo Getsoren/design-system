@@ -64,6 +64,20 @@ describe("Test <AutocompleteInline/>", () => {
     expect(onChange.mock.calls).toEqual([[null], [null]]);
   });
 
+  it("takes the value off with a click on its own option, where Enter keeps it", () => {
+    const { button, onChange } = renderSelect();
+
+    fireEvent.click(button);
+    fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter" });
+    expect(onChange).not.toHaveBeenCalled();
+
+    fireEvent.click(button);
+    fireEvent.click(screen.getByRole("option", { name: /Roads/ }));
+    expect(onChange.mock.calls).toEqual([[null]]);
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    expect(button).toHaveFocus();
+  });
+
   it("shows a server's answer as given, and picks none of it while it loads", () => {
     const onChange = vi.fn();
     const onSearch = vi.fn();
@@ -99,9 +113,10 @@ describe("Test <AutocompleteInline/>", () => {
 
     fireEvent.keyDown(button, { key: "Delete" });
     fireEvent.click(button);
-
-    expect(onChange).not.toHaveBeenCalled();
     expect(screen.queryByRole("button", { name: "Clear" })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("option", { name: /Roads/ }));
+    expect(onChange).not.toHaveBeenCalled();
   });
 
   describe("its own texts", () => {

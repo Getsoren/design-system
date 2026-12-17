@@ -38,7 +38,7 @@ export interface AutocompleteInlineProps<Option extends AutocompleteInlineOption
   options: readonly Option[];
   value: Option | null;
   /**
-   * The option picked, or null once the value is taken off
+   * The option picked, or null once the value is taken off: from the panel's foot, or by a click on its own option
    */
   onChange: (option: Option | null) => void;
   /**
@@ -88,7 +88,8 @@ const PanelList = ({ className, children }: PopperProps) => (
 /**
  * A select whose value stays text: a click opens a panel under it, a search over the options, while the value keeps its
  * place. For the rows of a list, where a field around each value would weigh more than what it says. From the keyboard,
- * typing on the value starts the search, Tab picks the only option found and goes on to the next field.
+ * typing on the value starts the search, Tab picks the only option found and goes on to the next field. Enter on the
+ * value's own option keeps it, the list opening on it: Backspace on the value takes it off.
  */
 const AutocompleteInline = <Option extends AutocompleteInlineOption>({
   options,
@@ -131,6 +132,11 @@ const AutocompleteInline = <Option extends AutocompleteInlineOption>({
   const close = () => {
     toggle(false);
     buttonRef.current?.focus();
+  };
+
+  const clear = () => {
+    onChange(null);
+    close();
   };
 
   const handleValueKeyDown = (event: KeyboardEvent) => {
@@ -222,7 +228,8 @@ const AutocompleteInline = <Option extends AutocompleteInlineOption>({
               isOptionEqualToValue={(option, picked) => option.value === picked.value}
               noOptionsText={localeText?.noResult || t("noResult")}
               renderOption={({ key, ...props }, option, { selected }) => (
-                <li key={key} {...props}>
+                // A click on the option held takes it off, as the panel's foot does
+                <li key={key} {...props} {...(selected && canClear && { onClick: clear })}>
                   <Typography variant="body2" noWrap sx={{ flex: 1, minWidth: 0 }}>
                     {option.label}
                   </Typography>
@@ -274,10 +281,7 @@ const AutocompleteInline = <Option extends AutocompleteInlineOption>({
                   <ButtonBase
                     // The search keeps the focus, which the panel gives back to the value
                     onMouseDown={(event) => event.preventDefault()}
-                    onClick={() => {
-                      onChange(null);
-                      close();
-                    }}
+                    onClick={clear}
                     sx={{
                       "&:hover, &.Mui-focusVisible": { backgroundColor: "action.hover" },
                       borderRadius: 1,

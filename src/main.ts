@@ -131,6 +131,8 @@ export { default as Logo } from "@/components/DataDisplay/Logo/Logo";
 export type { LogoAvatarProps } from "@/components/DataDisplay/LogoAvatar/LogoAvatar";
 export * from "@/components/DataDisplay/LogoAvatar/LogoAvatar";
 export { default as LogoAvatar } from "@/components/DataDisplay/LogoAvatar/LogoAvatar";
+export * from "@/components/DataDisplay/MobileAppPhone/MobileAppPhone";
+export { default as MobileAppPhone } from "@/components/DataDisplay/MobileAppPhone/MobileAppPhone";
 export * from "@/components/DataDisplay/NumberBadge/NumberBadge";
 export { default as NumberBadge } from "@/components/DataDisplay/NumberBadge/NumberBadge";
 export { default as PlanningTimeline } from "@/components/DataDisplay/PlanningTimeline/PlanningTimeline";

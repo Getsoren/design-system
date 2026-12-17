@@ -49,6 +49,7 @@ export { default as BarChartIcon } from "@/components/DataDisplay/Icons/BarChart
 export { default as BookOpenIcon } from "@/components/DataDisplay/Icons/BookOpenIcon";
 export { default as CalendarPlusIcon } from "@/components/DataDisplay/Icons/CalendarPlusIcon";
 export { default as CalendarRangeIcon } from "@/components/DataDisplay/Icons/CalendarRangeIcon";
+export { default as ClockPlusIcon } from "@/components/DataDisplay/Icons/ClockPlusIcon";
 export { default as DownloadIcon } from "@/components/DataDisplay/Icons/DownloadIcon";
 export { default as DropZoneIcon } from "@/components/DataDisplay/Icons/DropZoneIcon";
 export { default as ErrorIllustration } from "@/components/DataDisplay/Icons/ErrorIllustration";
@@ -180,6 +181,7 @@ export * from "@/components/Inputs/AutocompleteFilter/AutocompleteFilter";
 export { default as AutocompleteFilter } from "@/components/Inputs/AutocompleteFilter/AutocompleteFilter";
 export * from "@/components/Inputs/AutocompleteInline/AutocompleteInline";
 export { default as AutocompleteInline } from "@/components/Inputs/AutocompleteInline/AutocompleteInline";
+export { default as AutocompletePanelList } from "@/components/Inputs/AutocompletePanelList/AutocompletePanelList";
 export type { ButtonProps } from "@/components/Inputs/Button/Button";
 export { default as Button } from "@/components/Inputs/Button/Button";
 export * from "@/components/Inputs/CheckboxCard/CheckboxCard";

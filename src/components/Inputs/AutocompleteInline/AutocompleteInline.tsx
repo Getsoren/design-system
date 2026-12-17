@@ -1,13 +1,11 @@
 import {
   Autocomplete,
-  Box,
   ButtonBase,
   ClickAwayListener,
   Divider,
   InputAdornment,
   Paper,
   Popper,
-  type PopperProps,
   Stack,
   TextField,
   Typography,
@@ -15,6 +13,7 @@ import {
 import { type KeyboardEvent, useRef, useState } from "react";
 import CheckIcon from "@/components/DataDisplay/Icons/CheckIcon";
 import SearchIcon from "@/components/DataDisplay/Icons/SearchIcon";
+import AutocompletePanelList from "@/components/Inputs/AutocompletePanelList/AutocompletePanelList";
 import InlineValueButton, { type InlineValueButtonProps } from "@/components/Inputs/InlineValueButton/InlineValueButton";
 import useTranslation from "@/hooks/useTranslation/useTranslation";
 
@@ -75,15 +74,6 @@ export interface AutocompleteInlineProps<Option extends AutocompleteInlineOption
 }
 
 const PANEL_WIDTH = 320;
-
-/**
- * The list's place, under the search in the panel they share, rather than in a popper of its own
- */
-const PanelList = ({ className, children }: PopperProps) => (
-  <Box className={className} sx={{ borderTop: 1, borderTopColor: "divider" }}>
-    {typeof children === "function" ? null : children}
-  </Box>
-);
 
 /**
  * A select whose value stays text: a click opens a panel under it, a search over the options, while the value keeps its
@@ -265,13 +255,14 @@ const AutocompleteInline = <Option extends AutocompleteInlineOption>({
                   sx={{ paddingX: 2, paddingY: 1.25 }}
                 />
               )}
-              slots={{ popper: PanelList }}
+              slots={{ popper: AutocompletePanelList }}
               slotProps={{
                 // The panel around it has the frame and the ground
                 paper: {
                   elevation: 0,
                   sx: { backgroundColor: "transparent", backgroundImage: "none", border: 0, borderRadius: 0, marginTop: 0 },
                 },
+                popper: { sx: { borderTop: 1, borderTopColor: "divider" } },
               }}
             />
             {canClear && (

@@ -108,6 +108,11 @@ export interface PlanningTimelineTask {
    * MUI palette color of the bar. @default "default"
    */
   statusColor?: PlanningTimelineStatusColor;
+  /**
+   * Whether this bar can be resized when `onBarResize` is set — `false` hides its resize handle.
+   * @default true
+   */
+  resizable?: boolean;
 }
 
 /**
@@ -245,7 +250,8 @@ export interface PlanningTimelineProps<
    */
   onGroupClick?: (group: G) => void;
   /**
-   * Drag the right edge of a bar — extend the task to `newEnd`. Omit to disable resizing.
+   * Drag the right edge of a bar — extend the task to `newEnd`. Omit to disable resizing, or set a
+   * task's `resizable` to `false` to disable it for that bar only.
    */
   onBarResize?: (task: T, newEnd: Date) => void;
   /**

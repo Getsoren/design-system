@@ -42,7 +42,7 @@ interface TaskBarProps<T extends PlanningTimelineTask> {
   onClick?: (task: T) => void;
   /**
    * Drag of the right-edge handle committed — `newEnd` is the date matching the new width. Omitting
-   * it hides the handle and disables resizing.
+   * it (or a task with `resizable: false`) hides the handle and disables resizing.
    */
   onBarResize?: (task: T, newEnd: Date) => void;
   /**
@@ -72,9 +72,10 @@ const TaskBar = <T extends PlanningTimelineTask>({
   // A resize ends with a synthetic `click` that bubbles from the drag handle to the bar — swallow that
   // one click so extending doesn't also trigger the bar click. Self-clears in case no click follows.
   const suppressClickRef = useRef(false);
+  const resizable = !!onBarResize && task.resizable !== false;
 
   const { deltaPx, dragging, handleProps } = useBarDrag({
-    disabled: !onBarResize,
+    disabled: !resizable,
     onCommit: useCallback(
       (delta: number) => {
         suppressClickRef.current = true;
@@ -196,9 +197,10 @@ const TaskBar = <T extends PlanningTimelineTask>({
         </Box>
 
         {/* Right-edge resize handle (drag to extend). */}
-        {onBarResize && (
+        {resizable && (
           <Box
             {...handleProps}
+            data-test="planningTimelineResizeHandle"
             sx={{
               "&::after": {
                 backgroundColor: textColor,

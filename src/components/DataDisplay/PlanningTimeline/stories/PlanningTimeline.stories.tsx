@@ -50,6 +50,30 @@ WithResizableBars.args = {
   sidebarTitle: "Equipment",
 };
 
+export const WithLockedBars = Template.bind({});
+WithLockedBars.args = {
+  onBarResize: (task, newEnd) => {
+    console.info(`"${task.name}" extended to ${newEnd.toDateString()}`);
+  },
+  resources: [
+    { id: "excavator-1", name: "Excavator 1" },
+    { id: "excavator-2", name: "Excavator 2" },
+  ],
+  sidebarTitle: "Equipment",
+  tasks: [
+    { end: daysFromNow(5), id: "booking-1", name: "Resizable", resourceId: "excavator-1", start: daysFromNow(-2), statusColor: "success" },
+    {
+      end: daysFromNow(4),
+      id: "booking-2",
+      name: "Locked (resizable: false)",
+      resizable: false,
+      resourceId: "excavator-2",
+      start: daysFromNow(-3),
+      statusColor: "info",
+    },
+  ],
+};
+
 export const WithTooltip = Template.bind({});
 WithTooltip.args = {
   ...planningTimelineDataGenerator(),

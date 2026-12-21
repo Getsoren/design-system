@@ -182,6 +182,27 @@ describe("Test <PlanningTimeline/>", () => {
     expect(onTaskClick).toHaveBeenCalledWith(tasks[0]);
   });
 
+  it("shows a resize handle only on the bars that are resizable", () => {
+    mockElementSize();
+
+    const bookings: PlanningTimelineTask[] = [
+      { ...tasks[0], id: "resizable", name: "Resizable" },
+      { ...tasks[0], id: "locked", name: "Locked", resizable: false },
+    ];
+
+    const { container } = render(<PlanningTimeline resources={resources} tasks={bookings} onBarResize={vi.fn()} />);
+
+    expect(container.querySelectorAll('[data-test="planningTimelineResizeHandle"]')).toHaveLength(1);
+  });
+
+  it("hides every resize handle without onBarResize", () => {
+    mockElementSize();
+
+    const { container } = render(<PlanningTimeline resources={resources} tasks={tasks} />);
+
+    expect(container.querySelector('[data-test="planningTimelineResizeHandle"]')).not.toBeInTheDocument();
+  });
+
   it("renders toolbarActions in the toolbar", () => {
     const { getByText } = render(
       <PlanningTimeline groups={groups} resources={resources} tasks={tasks} toolbarActions={<button type="button">Group by</button>} />,

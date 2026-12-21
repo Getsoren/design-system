@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.116.0](https://github.com/getsoren/design-system/compare/4.115.0...4.116.0) (2026-12-21)
+
+
+### Features
+
+* **planning-timeline:** let a task opt out of resizing ([1441054](https://github.com/getsoren/design-system/commit/14410545964b2e3402cd8c1d5a640b34b35621fe))
+
 ## [4.115.0](https://github.com/getsoren/design-system/compare/4.114.0...4.115.0) (2026-12-17)
 
 
